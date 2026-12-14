@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Thymeleaf의 th 속성을 사용하기 위한 네임스페이스 선언 
+	 th 속성: HTML 태그에 동적인 기능을 적용하기 위한 속성 접두사 -->
+<html lang="ko" xmlns="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>board</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
+	</head>	
+	<body>
+		<div class="container">
+			<h2>게시판 목록</h2>
+			<table class="board_list">
+				<colgroup>
+					<col width="15%" />
+					<col width="*" />
+					<col width="15%" />
+					<col width="20%" />
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col">글번호</th>
+						<th scope="col">제목</th>
+						<th scope="col">조회수</th>
+						<th scope="col">작성일</th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- th:each 반복되는 데이터를 화면에 표시하는 데 사용된다. 
+						 ${변수} 컨트롤러에서 전달받은 데이터를 사용할 수 있다. -->
+					<tr th:if="${#lists.size(list) > 0}" th:each="list : ${list}">
+						<td th:text="${list.boardIdx}"></td>
+						<td class="title">
+							<!-- 글 번호 전달 -->
+							<a href="/board/openBoardDetail.do?board_idx="
+								th:attrappend="href=${list.boardIdx}"
+								th:text="${list.title}"></a>
+						</td>
+						<td th:text="${list.hitCnt}"></td>
+						<!-- #temporals: 자바의 날짜,시간 API(java.time)를 처리하기 위해 Thymeleaf에서 제공하는 유틸리티 객체 -->
+						<td th:text="${#temporals.format(list.createdDatetime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+					</tr>
+					<tr th:unless="${#lists.size(list)} > 0">
+						<td colspan="4">조회된 결과가 없습니다.</td>
+					</tr>
+				</tbody>
+			</table>
+			<a href="/board/openBoardWrite.do" class="btn">글 쓰기</a>
+		</div>
+	</body>
+</html>

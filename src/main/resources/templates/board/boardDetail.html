@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>게시글 상세 화면</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
+	</head>
+	<body>
+		<div class="container">
+			<h2>게시판 상세 화면</h2>
+			<!-- 데이터 수정 시 전송을 위해 form 추가 -->
+			<form id="frm" method="post">
+				<table class="board_detail">
+					<tbody>
+						<tr>
+							<th scope="row">글 번호</th>
+							<td th:text="${board.boardIdx}"></td>
+							<th scope="row">조회수</th>
+							<td th:text="${board.hitCnt}"></td>
+						</tr>
+						<tr>
+							<th scope="row">작성자</th>
+							<td th:text="${board.creatorId }"></td>
+							<th scope="row">작성일</th>
+							<td th:text="${#temporals.format(board.createdDatetime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+						</tr>
+						<tr>
+							<th scope="row">제목</th>
+							<td colspan="3">
+								<input type="text" id="title" name="title" th:value="${board.title}">
+							</td>
+						</tr>
+						<tr>
+							<td colspan="4" class="view_text">
+								<textarea title="내용" id="contents" name="contents" th:text="${board.contents}"></textarea>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<!-- 폼을 이용해 데이터를 전송할 때 입력창(<input>, <textarea> emd)의 내용만 전달된다.
+					 글 수정, 삭제에 필요한 글 번호를 hidden input에 저장해서 글 번호도 같이 전달 -->
+				<input type="hidden" name="boardIdx" th:value="${board.boardIdx }">
+			</form>
+			<!-- 목록, 수정, 삭제 버튼 추가 -->
+			<input type="button" id="list" value="목록으로">
+			<input type="button" id="edit" value="수정하기">
+			<input type="button" id="delete" value="삭제하기">
+		</div>
+		<!-- jQuery 라이브러리 추가 -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				// 목록으로 클릭 시 게시판 목록 화면으로 이동
+				$("#list").on("click", function(){
+					location.href = "/board/openBoardList.do";
+				});
+				
+				// 수정하기 클릭 시 updateBoard.do 라는 주소로 데이터 전송
+				$("#edit").on("click", function(){
+					var frm = $("#frm")[0];
+					frm.action = "/board/updateBoard.do";
+					frm.submit();
+				});
+				
+				// 삭제하기 클릭 시 deleteBoard.do 라는 주소로 데이터 전송
+				$("#delete").on("click", function(){
+					var frm = $("#frm")[0];
+					frm.action = "/board/deleteBoard.do";
+					frm.submit();
+				});
+			});
+		</script>
+	</body>
+</html>
